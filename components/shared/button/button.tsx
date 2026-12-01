@@ -18,7 +18,6 @@ const BackButton = ({ href }: { href?: string }) => {
     <Button
       size={"icon-sm"}
       variant={"ghost"}
-      className="rounded-full"
       onClick={() => {
         if (href) {
           router.push(href);
@@ -61,7 +60,7 @@ const FormButton = ({
   );
 };
 
-const tableButtonVariants = cva("rounded-full", {
+const tableButtonVariants = cva("", {
   variants: {
     variant: {
       default: "",

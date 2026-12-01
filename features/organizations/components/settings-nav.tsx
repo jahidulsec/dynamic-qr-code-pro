@@ -39,7 +39,7 @@ export function SettingsNav({ organizationSlug, memberCount }: { organizationSlu
                 {tab.icon}
                 {tab.label}
                 {tab.segment === "members" && (
-                  <span className="rounded-full bg-muted px-1.5 font-mono text-xs tabular-nums">{memberCount}</span>
+                  <span className="bg-muted px-1.5 font-mono text-xs tabular-nums">{memberCount}</span>
                 )}
               </Link>
             </li>

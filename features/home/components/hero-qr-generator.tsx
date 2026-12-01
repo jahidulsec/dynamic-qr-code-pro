@@ -20,8 +20,8 @@ export function HeroQrGenerator() {
   };
 
   return (
-    <div className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-foreground/5">
-      <label htmlFor="hero-qr-input" className="mb-2 block text-sm font-medium">
+    <div className="bg-card p-5">
+      <label htmlFor="hero-qr-input" className="mb-2 block font-mono text-xs font-bold tracking-widest text-muted-foreground uppercase">
         Try it — paste any link
       </label>
       <div className="relative mb-4">
@@ -34,12 +34,12 @@ export function HeroQrGenerator() {
           value={value}
           onChange={(event) => setValue(event.target.value)}
           placeholder={DEFAULT_VALUE}
-          className="h-10 rounded-full pl-9"
+          className="h-10 pl-9 font-mono text-sm"
         />
       </div>
 
       {/* QR codes print dark-on-white, so the tile stays white in dark mode too */}
-      <div className="rounded-2xl bg-white p-3">
+      <div className="border border-foreground/10 bg-white p-3">
         <ReactQRCode
           ref={qrRef}
           value={deferredValue}
@@ -57,11 +57,11 @@ export function HeroQrGenerator() {
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2">
-        <Button className="rounded-full" onClick={() => download("png")}>
+        <Button onClick={() => download("png")}>
           <IconDownload data-icon="inline-start" />
           PNG
         </Button>
-        <Button variant="outline" className="rounded-full" onClick={() => download("svg")}>
+        <Button variant="outline" onClick={() => download("svg")}>
           <IconDownload data-icon="inline-start" />
           SVG
         </Button>

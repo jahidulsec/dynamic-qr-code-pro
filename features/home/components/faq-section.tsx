@@ -33,13 +33,13 @@ export const faqs = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-16 bg-brand-amber/10 py-24">
+    <section id="faq" className="scroll-mt-16 py-24 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1.5fr]">
         <div className="space-y-6">
           <SectionHeading align="start" eyebrow="FAQ" title="Frequently asked questions" />
           <p className="text-muted-foreground">
             Can&apos;t find what you&apos;re looking for?{" "}
-            <Link href="/contact" className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link href="/support" className="font-mono text-sm font-bold tracking-widest text-primary uppercase underline-offset-4 hover:underline">
               Get in touch
             </Link>
             .
@@ -49,7 +49,7 @@ export function FaqSection() {
         <Accordion className="border-t border-foreground/10">
           {faqs.map((faq) => (
             <AccordionItem key={faq.question} value={faq.question} className="border-b border-foreground/10">
-              <AccordionTrigger className="py-5 text-base hover:no-underline">{faq.question}</AccordionTrigger>
+              <AccordionTrigger className="py-6 text-base font-semibold hover:no-underline">{faq.question}</AccordionTrigger>
               <AccordionContent className="text-muted-foreground">{faq.answer}</AccordionContent>
             </AccordionItem>
           ))}

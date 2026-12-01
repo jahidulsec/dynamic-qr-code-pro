@@ -45,9 +45,9 @@ export function TagDistribution({ rows, selected, hrefFor }: TagDistributionProp
                     </span>
                   </span>
                 </div>
-                <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="presentation">
+                <div className="h-1.5 overflow-hidden bg-foreground/10" role="presentation">
                   <div
-                    className="h-full rounded-full bg-primary"
+                    className="h-full bg-primary"
                     style={{ width: `${row.scans ? Math.max(row.percent, 1) : 0}%` }}
                   />
                 </div>

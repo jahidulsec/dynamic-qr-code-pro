@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { SignInForm, SwitchAccountButton } from "@/features/auth";
+import { AuthHeading, SignInForm, SwitchAccountButton } from "@/features/auth";
 import { getSession, OrganizationList } from "@/features/organizations/server";
 import { CookieConsentGate } from "@/features/site-pages";
 
@@ -26,13 +26,19 @@ async function SignInGate() {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-col items-center gap-1 text-center">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">You&apos;re already signed in</h1>
-        <p className="text-sm text-balance text-muted-foreground">
-          Signed in as <span className="font-medium text-foreground">{session.user.email}</span>. Choose a workspace
-          to continue.
-        </p>
-      </div>
+      <AuthHeading
+        eyebrow="Signed in"
+        title="You're already signed in"
+        description={
+          <>
+            Signed in as{" "}
+            <span className="font-medium text-foreground">
+              {session.user.email}
+            </span>
+            . Choose a workspace to continue.
+          </>
+        }
+      />
       <OrganizationList />
       <div className="flex justify-center">
         <SwitchAccountButton />

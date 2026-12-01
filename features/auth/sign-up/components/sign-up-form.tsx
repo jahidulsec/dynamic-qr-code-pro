@@ -7,13 +7,26 @@ import { toast } from "sonner";
 
 import { PasswordInput } from "@/components/shared/input/password";
 import { FormButton } from "@/components/shared/button/button";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { signUpAction } from "@/features/auth/sign-up/actions/sign-up";
-import { signUpSchema, type SignUpValues } from "@/features/auth/sign-up/schemas/sign-up-schema";
+import {
+  signUpSchema,
+  type SignUpValues,
+} from "@/features/auth/sign-up/schemas/sign-up-schema";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { cn } from "@/lib/utils";
 
-export function SignUpForm({ className, ...props }: React.ComponentProps<"form">) {
+export function SignUpForm({
+  className,
+  ...props
+}: React.ComponentProps<"form">) {
   const {
     control,
     handleSubmit,
@@ -30,12 +43,18 @@ export function SignUpForm({ className, ...props }: React.ComponentProps<"form">
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className={cn("flex flex-col gap-6", className)}
+      {...props}
+    >
       <FieldGroup>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">Create your account</h1>
-          <p className="text-sm text-balance text-muted-foreground">Start creating dynamic QR codes in minutes</p>
-        </div>
+        <AuthHeading
+          eyebrow="Get started"
+          title="Create your account"
+          description="Start creating dynamic QR codes in minutes."
+        />
 
         <Controller
           name="name"
@@ -90,7 +109,9 @@ export function SignUpForm({ className, ...props }: React.ComponentProps<"form">
               {fieldState.invalid ? (
                 <FieldError errors={[fieldState.error]} />
               ) : (
-                <FieldDescription>Must be at least 8 characters.</FieldDescription>
+                <FieldDescription>
+                  Must be at least 8 characters.
+                </FieldDescription>
               )}
             </Field>
           )}

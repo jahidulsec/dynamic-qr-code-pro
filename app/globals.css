@@ -84,7 +84,8 @@
   --brand-coral: oklch(0.7 0.18 30);
   --brand-sky: oklch(0.7 0.13 235);
   --brand-amber: oklch(0.8 0.16 80);
-  --radius: 0.625rem;
+  /* Square "blueprint" UI: every radius-* token resolves to 0. Use rounded-full for dots/avatars. */
+  --radius: 0rem;
   /* sidebar follows the app palette instead of shadcn's neutral greys */
   --sidebar: oklch(0.975 0.006 265);
   --sidebar-foreground: var(--foreground);
@@ -135,6 +136,19 @@
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+}
+
+/* Four 8px L-shaped brackets on the corners of an element (layered over its background color). */
+@utility frame-corners {
+  --frame-corner: color-mix(in oklch, var(--color-foreground) 40%, transparent);
+  background-image:
+    linear-gradient(var(--frame-corner), var(--frame-corner)), linear-gradient(var(--frame-corner), var(--frame-corner)),
+    linear-gradient(var(--frame-corner), var(--frame-corner)), linear-gradient(var(--frame-corner), var(--frame-corner)),
+    linear-gradient(var(--frame-corner), var(--frame-corner)), linear-gradient(var(--frame-corner), var(--frame-corner)),
+    linear-gradient(var(--frame-corner), var(--frame-corner)), linear-gradient(var(--frame-corner), var(--frame-corner));
+  background-size: 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px, 8px 1px, 1px 8px;
+  background-position: top left, top left, top right, top right, bottom left, bottom left, bottom right, bottom right;
+  background-repeat: no-repeat;
 }
 
 @layer base {

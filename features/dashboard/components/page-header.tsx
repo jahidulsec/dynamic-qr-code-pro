@@ -29,11 +29,13 @@ export async function PageHeader({ organizationSlug, title }: { organizationSlug
         <Link
           href={dashboardHref}
           aria-label="Dynamic QR Pro, go to dashboard"
-          className="flex shrink-0 items-center gap-2 rounded-md font-heading text-sm font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex shrink-0 items-center gap-2 font-mono text-xs font-bold tracking-widest uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {/* Served from app/icon.svg, the same file used for the favicon */}
           <Image src="/icon.svg" alt="" width={24} height={24} unoptimized className="size-6" />
-          <span className="hidden lg:inline">Dynamic QR Pro</span>
+          <span className="hidden lg:inline">
+            Dynamic <span className="text-primary">QR</span> Pro
+          </span>
         </Link>
 
         <Breadcrumb className="min-w-0">

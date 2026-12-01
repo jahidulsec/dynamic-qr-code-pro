@@ -13,7 +13,7 @@ const Section = ({ className, ...props }: React.ComponentProps<"section">) => (
   <section
     data-slot="section"
     {...props}
-    className={cn("flex min-w-0 flex-col rounded-xl bg-card ring-1 ring-foreground/10", className)}
+    className={cn("flex min-w-0 flex-col bg-card ring-1 ring-foreground/10 frame-corners", className)}
   />
 );
 
@@ -128,7 +128,7 @@ const SectionHeadingWithBackbutton = ({
   description?: React.ReactNode;
 }) => (
   <div data-slot="section-back-heading" {...props} className={cn("flex min-w-0 items-start gap-3", className)}>
-    <div className="mt-0.5 shrink-0 rounded-full bg-card ring-1 ring-foreground/10">
+    <div className="mt-0.5 shrink-0 bg-card ring-1 ring-foreground/10">
       <BackButton href={href} />
     </div>
     <SectionHeader className="gap-1">

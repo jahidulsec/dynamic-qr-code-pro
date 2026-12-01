@@ -3,7 +3,10 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-import { signUpSchema, type SignUpValues } from "@/features/auth/sign-up/schemas/sign-up-schema";
+import {
+  signUpSchema,
+  type SignUpValues,
+} from "@/features/auth/sign-up/schemas/sign-up-schema";
 import { verifyEmailURL } from "@/features/auth/verify-email/utils/verify-email-url";
 import { auth } from "@/lib/auth/auth";
 import { apiResponse } from "@/utils/response";

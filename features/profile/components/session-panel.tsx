@@ -67,7 +67,7 @@ export function SessionPanel() {
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                       <span className="truncate text-sm font-medium">{device.label}</span>
                       {session.current && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full bg-success/10 px-2 py-0.5 text-[11px] font-medium text-success">
+                        <span className="inline-flex items-center gap-1.5 border border-success/30 bg-success/10 px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-success uppercase">
                           <span className="size-1.5 animate-pulse rounded-full bg-current" />
                           This device
                         </span>

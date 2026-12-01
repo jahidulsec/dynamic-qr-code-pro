@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   robots: { index: false },
 };
 
-export default function VerifyEmailPage({ searchParams }: PageProps<"/verify-email">) {
+export default function VerifyEmailPage({
+  searchParams,
+}: PageProps<"/verify-email">) {
   // the session and the URL params are runtime data, so they stream in behind the static shell
   return (
     <Suspense fallback={null}>
@@ -20,7 +22,9 @@ export default function VerifyEmailPage({ searchParams }: PageProps<"/verify-ema
   );
 }
 
-async function VerifyEmailGate({ searchParams }: Pick<PageProps<"/verify-email">, "searchParams">) {
+async function VerifyEmailGate({
+  searchParams,
+}: Pick<PageProps<"/verify-email">, "searchParams">) {
   const { email, error } = await searchParams;
 
   // a valid link signs the user in (autoSignInAfterVerification) and lands here
@@ -29,5 +33,10 @@ async function VerifyEmailGate({ searchParams }: Pick<PageProps<"/verify-email">
 
   if (typeof email !== "string" || !email) redirect("/sign-up");
 
-  return <VerifyEmailNotice email={email} error={typeof error === "string" ? error : undefined} />;
+  return (
+    <VerifyEmailNotice
+      email={email}
+      error={typeof error === "string" ? error : undefined}
+    />
+  );
 }

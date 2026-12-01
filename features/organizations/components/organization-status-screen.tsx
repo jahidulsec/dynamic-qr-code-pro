@@ -53,7 +53,7 @@ export function OrganizationStatusScreen({ access }: OrganizationStatusScreenPro
               <Icon className="size-6" />
             </span>
             <p className="text-xs font-medium text-muted-foreground uppercase">{organization.name}</p>
-            <CardTitle>
+            <CardTitle className="normal-case tracking-normal">
               <h1 className="font-heading text-xl font-semibold tracking-tight">{screen.title}</h1>
             </CardTitle>
             {status === "PENDING" && (

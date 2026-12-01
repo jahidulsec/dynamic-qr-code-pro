@@ -3,7 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { toast } from "sonner";
 import {
   IconArrowLeft,
   IconBuilding,
@@ -30,7 +31,7 @@ import {
   useSidebar,
 } from "@/components/ui/sidebar";
 import { ADMIN_LOGIN_PATH, ADMIN_PAGE_TITLES, ADMIN_PATHS, APP_HOME_PATH } from "@/features/admin/constants";
-import { signOut } from "@/lib/auth/auth-client";
+import { signOutAction } from "@/features/auth";
 
 type AdminSidebarProps = React.ComponentProps<typeof Sidebar> & {
   user: { name: string; email: string; image?: string | null };
@@ -47,7 +48,6 @@ const initialsOf = (name: string) =>
 
 export function AdminSidebar({ user, pendingCount, ...props }: AdminSidebarProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const { isMobile, setOpenMobile } = useSidebar();
   const [isSigningOut, startSignOut] = React.useTransition();
 
@@ -67,11 +67,11 @@ export function AdminSidebar({ user, pendingCount, ...props }: AdminSidebarProps
     if (isMobile) setOpenMobile(false);
   };
 
+  // the action redirects to the admin login on success
   const onSignOut = () =>
     startSignOut(async () => {
-      await signOut();
-      router.push(ADMIN_LOGIN_PATH);
-      router.refresh();
+      const result = await signOutAction(ADMIN_LOGIN_PATH);
+      if (!result.success) toast.error(result.message);
     });
 
   return (
@@ -87,8 +87,12 @@ export function AdminSidebar({ user, pendingCount, ...props }: AdminSidebarProps
               {/* Served from app/icon.svg, the same file used for the favicon */}
               <Image src="/icon.svg" alt="" width={32} height={32} unoptimized className="size-8 shrink-0" />
               <div className="grid flex-1 text-left leading-tight">
-                <span className="truncate font-heading text-sm font-semibold">Dynamic QR Pro</span>
-                <span className="truncate text-xs text-muted-foreground">Admin</span>
+                <span className="truncate font-mono text-xs font-bold tracking-widest uppercase">
+                  Dynamic <span className="text-primary">QR</span> Pro
+                </span>
+                <span className="truncate font-mono text-[10px] tracking-widest text-muted-foreground uppercase">
+                  {"// Admin"}
+                </span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>

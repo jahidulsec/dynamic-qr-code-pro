@@ -13,30 +13,22 @@ import {
 } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { DotGrid, FrameCard } from "@/components/shared/blueprint/blueprint";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { cn } from "@/lib/utils";
-
-// Static class strings so Tailwind can see them.
-const tones = {
-  violet: { panel: "bg-brand-violet/10", dot: "bg-brand-violet" },
-  mint: { panel: "bg-brand-mint/15", dot: "bg-brand-mint" },
-  coral: { panel: "bg-brand-coral/10", dot: "bg-brand-coral" },
-  sky: { panel: "bg-brand-sky/15", dot: "bg-brand-sky" },
-  amber: { panel: "bg-brand-amber/20", dot: "bg-brand-amber" },
-};
 
 function EditVisual() {
   return (
     <div className="flex w-full max-w-md items-center gap-3">
-      <span className="flex size-14 shrink-0 items-center justify-center rounded-2xl bg-card shadow-sm ring-1 ring-foreground/5">
+      <span className="flex size-14 shrink-0 items-center justify-center border border-foreground/10 bg-background">
         <IconQrcode className="size-8" />
       </span>
       <div className="min-w-0 flex-1 space-y-2 text-xs">
-        <p className="truncate rounded-full bg-card/60 px-3 py-1.5 text-muted-foreground line-through">
+        <p className="truncate border border-dashed border-foreground/10 px-3 py-1.5 font-mono text-muted-foreground line-through">
           acme.co/summer-sale
         </p>
-        <p className="flex items-center gap-1.5 truncate rounded-full bg-card px-3 py-1.5 font-medium shadow-sm ring-1 ring-foreground/5">
-          <IconArrowRight className="size-3.5 shrink-0 text-brand-violet" />
+        <p className="flex items-center gap-1.5 truncate border border-foreground/10 bg-background px-3 py-1.5 font-mono font-medium">
+          <IconArrowRight className="size-3.5 shrink-0 text-primary" />
           acme.co/winter-collection
         </p>
       </div>
@@ -56,16 +48,16 @@ function AnalyticsVisual() {
     <div className="w-full space-y-6">
       <div className="flex items-end justify-between">
         <div>
-          <p className="text-xs text-muted-foreground">Scans this month</p>
+          <p className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">Scans this month</p>
           <p className="font-heading text-3xl font-semibold tracking-tight">12,480</p>
         </div>
-        <span className="rounded-full bg-card px-2 py-1 text-xs font-medium text-success shadow-sm">+18%</span>
+        <span className="border border-success/30 px-2 py-1 font-mono text-xs font-bold text-success">+18%</span>
       </div>
       <div className="flex h-28 items-end gap-1.5">
         {scanBars.map((height, index) => (
           <span
             key={index}
-            className="flex-1 rounded-t-md bg-brand-mint"
+            className="flex-1 bg-primary"
             style={{ height: `${height}%`, opacity: 0.35 + (index / scanBars.length) * 0.65 }}
           />
         ))}
@@ -77,8 +69,8 @@ function AnalyticsVisual() {
               <span>{device.name}</span>
               <span className="text-muted-foreground">{device.share}%</span>
             </div>
-            <div className="h-1.5 rounded-full bg-card">
-              <div className="h-full rounded-full bg-brand-mint" style={{ width: `${device.share}%` }} />
+            <div className="h-1.5 bg-foreground/10">
+              <div className="h-full bg-primary" style={{ width: `${device.share}%` }} />
             </div>
           </li>
         ))}
@@ -90,12 +82,12 @@ function AnalyticsVisual() {
 function BrandVisual() {
   return (
     <div className="flex items-center gap-4">
-      <span className="flex size-16 items-center justify-center rounded-2xl bg-card shadow-sm ring-1 ring-foreground/5">
+      <span className="flex size-16 items-center justify-center border border-foreground/10 bg-background">
         <IconQrcode className="size-10 text-brand-coral" />
       </span>
       <div className="flex -space-x-2">
         {["bg-brand-coral", "bg-brand-violet", "bg-brand-sky", "bg-foreground"].map((color) => (
-          <span key={color} className={cn("size-8 rounded-full ring-2 ring-card", color)} />
+          <span key={color} className={cn("size-8 rounded-full ring-2 ring-background", color)} />
         ))}
       </div>
     </div>
@@ -116,7 +108,7 @@ function TeamVisual() {
           <span
             key={member.initials}
             className={cn(
-              "flex size-9 items-center justify-center rounded-full text-xs font-semibold text-zinc-950 ring-2 ring-card",
+              "flex size-9 items-center justify-center rounded-full text-xs font-semibold text-zinc-950 ring-2 ring-background",
               member.color
             )}
           >
@@ -124,7 +116,7 @@ function TeamVisual() {
           </span>
         ))}
       </div>
-      <span className="rounded-full bg-card px-2.5 py-1 text-xs font-medium shadow-sm">+12 editors</span>
+      <span className="border border-foreground/10 bg-background px-2.5 py-1 font-mono text-xs font-medium">+12 editors</span>
     </div>
   );
 }
@@ -133,7 +125,7 @@ const csvRows = ["menu-table-01", "menu-table-02", "menu-table-03"];
 
 function BulkVisual() {
   return (
-    <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-card text-xs shadow-sm ring-1 ring-foreground/5">
+    <div className="w-full max-w-sm overflow-hidden border border-foreground/10 bg-background text-xs">
       <div className="flex justify-between border-b px-4 py-2 font-mono text-muted-foreground">
         <span>tables.csv</span>
         <span>240 rows</span>
@@ -153,11 +145,11 @@ function BulkVisual() {
 function ProtectVisual() {
   return (
     <div className="space-y-2 text-xs">
-      <p className="flex items-center gap-2 rounded-full bg-card px-3 py-1.5 shadow-sm">
+      <p className="flex items-center gap-2 border border-foreground/10 bg-background px-3 py-1.5 font-mono">
         <IconLock className="size-3.5" />
         <span className="tracking-[0.3em]">••••••</span>
       </p>
-      <p className="flex items-center gap-2 rounded-full bg-card px-3 py-1.5 shadow-sm">
+      <p className="flex items-center gap-2 border border-foreground/10 bg-background px-3 py-1.5 font-mono">
         <IconClock className="size-3.5" />
         Expires Dec 31
       </p>
@@ -169,7 +161,6 @@ type Feature = {
   icon: TablerIcon;
   title: string;
   description: string;
-  tone: keyof typeof tones;
   visual: ReactNode;
   className?: string;
 };
@@ -180,91 +171,71 @@ const features: Feature[] = [
     title: "Edit anytime, reprint never",
     description:
       "Change the destination URL of any code in seconds. Your printed flyers, packaging and signage keep working.",
-    tone: "violet",
     visual: <EditVisual />,
-    className: "md:col-span-2",
+    className: "lg:col-span-3",
   },
   {
     icon: IconChartBar,
     title: "Real-time scan analytics",
     description: "Track scans by time, location, device and browser.",
-    tone: "mint",
     visual: <AnalyticsVisual />,
-    className: "md:row-span-2",
+    className: "lg:col-span-2",
   },
   {
     icon: IconPalette,
     title: "On-brand designs",
     description: "Custom colors, shapes and your logo in the center.",
-    tone: "coral",
     visual: <BrandVisual />,
+    className: "lg:col-span-2",
   },
   {
     icon: IconUsers,
     title: "Team workspaces",
     description: "Invite teammates into organizations, share codes across projects and control who can edit what.",
-    tone: "sky",
     visual: <TeamVisual />,
+    className: "lg:col-span-3",
   },
   {
     icon: IconStack2,
     title: "Bulk generation",
     description: "Create hundreds of codes at once from a CSV.",
-    tone: "amber",
     visual: <BulkVisual />,
-    className: "md:col-span-2",
+    className: "lg:col-span-3",
   },
   {
     icon: IconLock,
     title: "Password & expiry",
     description: "Protect codes and schedule when they stop working.",
-    tone: "violet",
     visual: <ProtectVisual />,
+    className: "lg:col-span-2",
   },
 ];
 
 export function FeaturesSection() {
   return (
-    <section id="features" className="scroll-mt-16 py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="features" className="relative scroll-mt-16 overflow-hidden border-y border-foreground/[0.06] bg-muted/40 py-24 md:py-32">
+      <DotGrid />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
-          eyebrow="Features"
-          title="Everything you need to run QR campaigns"
+          eyebrow="Feature bento"
+          title={
+            <>
+              Why teams choose <span className="text-primary">Dynamic QR</span>
+            </>
+          }
           description="Static codes are set in stone. Dynamic codes give you control, insight and flexibility for every print run."
         />
 
-        <div className="mt-16 grid gap-4 md:grid-cols-3">
-          {features.map(({ icon: Icon, title, description, tone, visual, className }) => (
-            <div
-              key={title}
-              className={cn(
-                "group flex flex-col overflow-hidden rounded-3xl border bg-card p-2 transition-shadow hover:shadow-lg hover:shadow-foreground/5",
-                className
-              )}
-            >
-              <div
-                className={cn(
-                  "flex min-h-40 flex-1 items-center justify-center rounded-[1.25rem] p-6",
-                  tones[tone].panel
-                )}
-              >
-                {visual}
+        <div className="mt-16 grid grid-cols-1 gap-6 lg:grid-cols-5">
+          {features.map(({ icon: Icon, title, description, visual, className }) => (
+            <FrameCard key={title} className={cn("group flex flex-col gap-8 p-8", className)}>
+              <div className="space-y-3">
+                <Icon className="mb-6 size-8 text-primary opacity-80 transition-transform duration-300 group-hover:scale-110" />
+                <h3 className="font-mono text-lg font-bold tracking-widest uppercase">{title}</h3>
+                <p className="max-w-md text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
               </div>
-              <div className="flex gap-4 p-5">
-                <span
-                  className={cn(
-                    "flex size-9 shrink-0 items-center justify-center rounded-full text-zinc-950 transition-transform group-hover:-rotate-6",
-                    tones[tone].dot
-                  )}
-                >
-                  <Icon className="size-4.5" />
-                </span>
-                <div className="space-y-1">
-                  <h3 className="font-heading font-semibold">{title}</h3>
-                  <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>
-                </div>
-              </div>
-            </div>
+              <div className="mt-auto flex min-h-24 items-end">{visual}</div>
+            </FrameCard>
           ))}
         </div>
       </div>

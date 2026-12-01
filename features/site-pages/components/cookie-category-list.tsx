@@ -1,17 +1,19 @@
 "use client";
 
 import { Checkbox } from "@/components/ui/checkbox";
+import { cn } from "@/lib/utils";
 import { type CookieConsent, OPTIONAL_COOKIE_CATEGORIES } from "@/features/site-pages/constants";
 
 type CookieCategoryListProps = {
   value: CookieConsent;
   onChange: (value: CookieConsent) => void;
+  className?: string;
 };
 
 /** Always-on essential row plus a toggle per optional category. */
-export function CookieCategoryList({ value, onChange }: CookieCategoryListProps) {
+export function CookieCategoryList({ value, onChange, className }: CookieCategoryListProps) {
   return (
-    <ul className="divide-y rounded-xl border text-left">
+    <ul className={cn("divide-y rounded-xl border text-left", className)}>
       <li className="flex items-start gap-4 p-4">
         <Checkbox checked disabled aria-labelledby="cookie-essential" className="mt-1" />
         <div className="space-y-1">

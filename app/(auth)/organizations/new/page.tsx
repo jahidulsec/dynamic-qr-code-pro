@@ -15,7 +15,9 @@ export default function NewOrganizationPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col items-center gap-1 text-center">
-        <h1 className="font-heading text-2xl font-semibold tracking-tight">Create an organization</h1>
+        <h1 className="font-heading text-2xl font-semibold tracking-tight">
+          Create an organization
+        </h1>
         <p className="text-sm text-balance text-muted-foreground">
           Organizations hold your QR codes and the people who manage them
         </p>
@@ -27,8 +29,8 @@ export default function NewOrganizationPage() {
       </Suspense>
 
       <p className="text-center text-sm text-balance text-muted-foreground">
-        New organizations are reviewed by our team before they&apos;re activated. We&apos;ll email you when yours is
-        ready.
+        New organizations are reviewed by our team before they&apos;re
+        activated. We&apos;ll email you when yours is ready.
       </p>
     </div>
   );

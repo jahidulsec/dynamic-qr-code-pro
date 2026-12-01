@@ -91,7 +91,7 @@ function StatTile({ label, icon, value, href, hint, extra, highlight }: StatTile
   const card = (
     <Card size="sm" className={cn("h-full", href && "transition-colors group-hover:bg-muted/50")}>
       <CardHeader className="flex items-center justify-between">
-        <CardTitle className="text-sm font-normal text-muted-foreground">{label}</CardTitle>
+        <CardTitle className="text-muted-foreground">{label}</CardTitle>
         <span className={cn("[&_svg]:size-4", highlight ? "text-primary" : "text-muted-foreground")}>{icon}</span>
       </CardHeader>
       <CardContent className="gap-2">

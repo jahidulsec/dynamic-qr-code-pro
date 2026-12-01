@@ -1,24 +1,29 @@
 "use client";
 
 import { useTransition } from "react";
-import { useRouter } from "next/navigation";
+import { toast } from "sonner";
 
 import { Button } from "@/components/ui/button";
-import { signOut } from "@/lib/auth/auth-client";
+import { signOutAction } from "@/features/auth/sign-out/actions/sign-out";
 
-// signs the current user out and re-renders /sign-in with the form
+// signs the current user out; the action redirects back to /sign-in, which then shows the form
 export function SwitchAccountButton() {
-  const router = useRouter();
   const [isPending, startTransition] = useTransition();
 
   const onClick = () =>
     startTransition(async () => {
-      await signOut();
-      router.refresh();
+      const result = await signOutAction("/sign-in");
+      if (!result.success) toast.error(result.message);
     });
 
   return (
-    <Button type="button" variant="link" size="sm" disabled={isPending} onClick={onClick}>
+    <Button
+      type="button"
+      variant="link"
+      size="sm"
+      disabled={isPending}
+      onClick={onClick}
+    >
       {isPending ? "Signing out…" : "Use a different account"}
     </Button>
   );

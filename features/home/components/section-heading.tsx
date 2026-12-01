@@ -1,8 +1,9 @@
+import { Eyebrow } from "@/components/shared/blueprint/blueprint";
 import { cn } from "@/lib/utils";
 
 type SectionHeadingProps = {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   description?: string;
   align?: "center" | "start";
   className?: string;
@@ -10,18 +11,18 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ eyebrow, title, description, align = "center", className }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-2xl space-y-4", align === "center" && "mx-auto text-center", className)}>
-      <p
-        className={cn(
-          "flex w-fit items-center gap-2 text-sm font-medium text-primary",
-          align === "center" && "mx-auto"
-        )}
-      >
-        <span className="size-1.5 rounded-full bg-primary" />
-        {eyebrow}
-      </p>
-      <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{title}</h2>
-      {description && <p className="text-lg text-pretty text-muted-foreground">{description}</p>}
+    <div
+      className={cn(
+        "flex max-w-3xl flex-col items-start gap-6 text-left",
+        align === "center" && "mx-auto md:items-center md:text-center",
+        className
+      )}
+    >
+      <Eyebrow>{eyebrow}</Eyebrow>
+      <h2 className="font-heading text-4xl leading-[1.05] font-semibold tracking-tighter text-balance md:text-5xl lg:text-6xl">
+        {title}
+      </h2>
+      {description && <p className="max-w-2xl text-lg text-pretty text-muted-foreground">{description}</p>}
     </div>
   );
 }

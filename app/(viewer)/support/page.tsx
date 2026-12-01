@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IconActivityHeartbeat, IconMail, IconShieldLock } from "@tabler/icons-react";
 
 import { siteConfig } from "@/config/site";
-import { PageSection, StaticPage } from "@/features/site-pages";
+import { InfoCard, InfoCardGrid, PageSection, StaticPage } from "@/features/site-pages";
 
 export const metadata: Metadata = {
   title: "Support",
@@ -19,6 +20,31 @@ export default function SupportPage() {
       title="How can we help?"
       description="Questions about your QR codes, billing or your team workspace — we're here to help."
     >
+      <InfoCardGrid>
+        <InfoCard
+          icon={IconMail}
+          title="Email support"
+          description={
+            <>
+              <span className="font-mono text-foreground">{email}</span> — most replies within one business day.
+            </>
+          }
+          href={`mailto:${email}`}
+        />
+        <InfoCard
+          icon={IconActivityHeartbeat}
+          title="System status"
+          description="Check live service health and any ongoing incidents."
+          href="/status"
+        />
+        <InfoCard
+          icon={IconShieldLock}
+          title="Report a vulnerability"
+          description="Security issues follow a separate, private disclosure process."
+          href="/security"
+        />
+      </InfoCardGrid>
+
       <PageSection title="Contact support">
         <p>
           Email us at <a href={`mailto:${email}`}>{email}</a>. We reply to most requests within one business day.

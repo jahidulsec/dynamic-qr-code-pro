@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-password">) {
+export default function ResetPasswordPage({
+  searchParams,
+}: PageProps<"/reset-password">) {
   // the session and the URL token are runtime data, so they stream in behind the static shell
   return (
     <Suspense fallback={null}>
@@ -22,7 +24,9 @@ export default function ResetPasswordPage({ searchParams }: PageProps<"/reset-pa
   );
 }
 
-async function ResetPasswordGate({ searchParams }: Pick<PageProps<"/reset-password">, "searchParams">) {
+async function ResetPasswordGate({
+  searchParams,
+}: Pick<PageProps<"/reset-password">, "searchParams">) {
   const session = await auth.api.getSession({ headers: await headers() });
   if (session) redirect("/organizations");
 

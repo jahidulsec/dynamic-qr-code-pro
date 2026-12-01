@@ -80,7 +80,7 @@ function StatCard({ label, icon, children }: { label: string; icon: ReactNode; c
   return (
     <Card size="sm">
       <CardHeader className="flex items-center justify-between">
-        <CardTitle className="text-sm font-normal text-muted-foreground">{label}</CardTitle>
+        <CardTitle className="text-muted-foreground">{label}</CardTitle>
         <span className="text-muted-foreground [&_svg]:size-4">{icon}</span>
       </CardHeader>
       <CardContent className="flex min-w-0 flex-col gap-2">{children}</CardContent>

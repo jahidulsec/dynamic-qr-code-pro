@@ -21,6 +21,7 @@ import {
   type ForgotPasswordValues,
 } from "@/features/auth/forgot-password/schemas/forgot-password-schema";
 import { requestPasswordReset } from "@/lib/auth/auth-client";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { cn } from "@/lib/utils";
 
 // the emailed link lands here with `token`, or with `error` when it's invalid or expired
@@ -70,17 +71,18 @@ export function ForgotPasswordForm({
   if (sentTo)
     return (
       <div className={cn("flex flex-col gap-6", className)} {...props}>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">
-            Check your email
-          </h1>
-          {/* same wording whether or not the account exists, so this page can't be used to probe emails */}
-          <p className="text-sm text-balance text-muted-foreground">
-            If an account exists for{" "}
-            <span className="font-medium text-foreground">{sentTo}</span>, we
-            sent a link to reset your password. It expires in 1 hour.
-          </p>
-        </div>
+        {/* same wording whether or not the account exists, so this page can't be used to probe emails */}
+        <AuthHeading
+          eyebrow="Reset link sent"
+          title="Check your email"
+          description={
+            <>
+              If an account exists for{" "}
+              <span className="font-medium text-foreground">{sentTo}</span>, we
+              sent a link to reset your password. It expires in 1 hour.
+            </>
+          }
+        />
 
         <div className="flex flex-col gap-3">
           <Button variant="outline" onClick={onResend} disabled={isResending}>
@@ -105,14 +107,11 @@ export function ForgotPasswordForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <form noValidate onSubmit={onSubmit}>
         <FieldGroup>
-          <div className="flex flex-col items-center gap-1 text-center">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight">
-              Forgot your password?
-            </h1>
-            <p className="text-sm text-balance text-muted-foreground">
-              Enter your email and we&apos;ll send you a link to reset it
-            </p>
-          </div>
+          <AuthHeading
+            eyebrow="Password reset"
+            title="Forgot your password?"
+            description="Enter your email and we'll send you a link to reset it."
+          />
 
           <Controller
             name="email"

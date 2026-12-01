@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { IconCheck } from "@tabler/icons-react";
 
+import { DotGrid, FrameCard } from "@/components/shared/blueprint/blueprint";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SectionHeading } from "@/features/home/components/section-heading";
 import { cn } from "@/lib/utils";
@@ -38,58 +40,47 @@ export const plans = [
 
 export function PricingSection() {
   return (
-    <section id="pricing" className="scroll-mt-16 py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section id="pricing" className="relative scroll-mt-16 overflow-hidden border-y border-foreground/[0.06] bg-muted/40 py-24 md:py-32">
+      <DotGrid />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <SectionHeading
           eyebrow="Pricing"
           title="Simple pricing that scales with you"
           description="Start free. Upgrade when you need more codes, deeper insights or your whole team."
         />
 
-        <div className="mt-16 grid items-start gap-4 lg:grid-cols-3">
+        <div className="mt-16 grid items-stretch gap-6 lg:grid-cols-3">
           {plans.map((plan) => (
-            <div
+            <FrameCard
               key={plan.name}
               className={cn(
-                "flex flex-col gap-8 rounded-3xl bg-card p-8 ring-1 ring-foreground/10",
-                plan.featured && "bg-primary text-primary-foreground ring-0"
+                "flex flex-col gap-8 p-8",
+                plan.featured && "border-primary/50 bg-card shadow-2xl shadow-primary/15 hover:bg-card"
               )}
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-heading text-lg font-semibold">{plan.name}</h3>
-                  {plan.featured && (
-                    <span className="rounded-full bg-brand-amber px-2.5 py-0.5 text-xs font-medium text-zinc-950">
-                      Most popular
-                    </span>
-                  )}
+                  <h3 className="font-mono text-sm font-bold tracking-widest uppercase">{plan.name}</h3>
+                  {plan.featured && <Badge>Most popular</Badge>}
                 </div>
-                <p className={cn("text-sm text-muted-foreground", plan.featured && "text-primary-foreground/70")}>
-                  {plan.description}
-                </p>
+                <p className="text-sm text-muted-foreground">{plan.description}</p>
                 <p className="pt-4">
-                  <span className="font-heading text-5xl font-semibold tracking-tight">{plan.price}</span>
-                  <span className={cn("text-sm text-muted-foreground", plan.featured && "text-primary-foreground/70")}>
-                    {" "}
-                    / month
-                  </span>
+                  <span className="font-heading text-5xl font-semibold tracking-tighter">{plan.price}</span>
+                  <span className="font-mono text-xs tracking-widest text-muted-foreground uppercase"> / month</span>
                 </p>
               </div>
 
-              <ul className="flex-1 space-y-3 text-sm">
+              <ul className="flex-1 space-y-3 border-t border-dashed border-foreground/10 pt-6 text-sm">
                 {plan.features.map((feature) => (
                   <li key={feature} className="flex items-center gap-2.5">
-                    <IconCheck className={cn("size-4 shrink-0 text-primary", plan.featured && "text-brand-amber")} />
+                    <IconCheck className="size-4 shrink-0 text-primary" />
                     {feature}
                   </li>
                 ))}
               </ul>
 
               <Button
-                className={cn(
-                  "w-full rounded-full",
-                  plan.featured && "bg-white text-zinc-950 hover:bg-white/90"
-                )}
+                className="h-11 w-full"
                 size="lg"
                 variant={plan.featured ? "default" : "outline"}
                 nativeButton={false}
@@ -97,7 +88,7 @@ export function PricingSection() {
               >
                 {plan.cta}
               </Button>
-            </div>
+            </FrameCard>
           ))}
         </div>
       </div>

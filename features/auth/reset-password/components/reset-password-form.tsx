@@ -22,6 +22,7 @@ import {
   type ResetPasswordValues,
 } from "@/features/auth/reset-password/schemas/reset-password-schema";
 import { resetPassword } from "@/lib/auth/auth-client";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { cn } from "@/lib/utils";
 
 type ResetPasswordFormProps = React.ComponentProps<"div"> & {
@@ -71,15 +72,11 @@ export function ResetPasswordForm({
   if (linkInvalid)
     return (
       <div className={cn("flex flex-col gap-6", className)} {...props}>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">
-            Link not valid
-          </h1>
-          <p className="text-sm text-balance text-muted-foreground">
-            This reset link is invalid, expired or has already been used.
-            Request a new one below.
-          </p>
-        </div>
+        <AuthHeading
+          eyebrow="Password reset"
+          title="Link not valid"
+          description="This reset link is invalid, expired or has already been used. Request a new one below."
+        />
 
         <div className="flex flex-col gap-3">
           <Button
@@ -99,15 +96,11 @@ export function ResetPasswordForm({
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <form noValidate onSubmit={onSubmit}>
         <FieldGroup>
-          <div className="flex flex-col items-center gap-1 text-center">
-            <h1 className="font-heading text-2xl font-semibold tracking-tight">
-              Choose a new password
-            </h1>
-            <p className="text-sm text-balance text-muted-foreground">
-              You&apos;ll be signed out on every device and can sign in with the
-              new password
-            </p>
-          </div>
+          <AuthHeading
+            eyebrow="Password reset"
+            title="Choose a new password"
+            description="You'll be signed out on every device and can sign in with the new password."
+          />
 
           <Controller
             name="newPassword"

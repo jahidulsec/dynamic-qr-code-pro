@@ -23,7 +23,11 @@ export function CookiePreferencesForm() {
 
   return (
     <div className="space-y-6">
-      <CookieCategoryList value={consent} onChange={setDraft} />
+      <CookieCategoryList
+        value={consent}
+        onChange={setDraft}
+        className="border-foreground/10 bg-card/60 [&>li]:transition-colors [&>li:hover]:bg-foreground/[0.02]"
+      />
       <div className="flex flex-wrap gap-3">
         <Button onClick={() => save(consent)}>Save preferences</Button>
         <Button variant="outline" onClick={() => save(ALL_CONSENT)}>

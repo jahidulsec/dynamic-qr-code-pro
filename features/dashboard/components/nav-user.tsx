@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
+import { toast } from "sonner"
 
 import {
   Avatar,
@@ -18,13 +18,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { signOut } from "@/lib/auth/auth-client"
+import { signOutAction } from "@/features/auth"
 import { ProfileDialog, type ProfileUser } from "@/features/profile"
 import { IconLogout, IconUser } from "@tabler/icons-react"
 
 export function NavUser({ user }: { user: ProfileUser }) {
   const [profileOpen, setProfileOpen] = useState(false)
-  const router = useRouter()
   const initials = user.name
     .split(" ")
     .map((part) => part.charAt(0))
@@ -32,10 +31,10 @@ export function NavUser({ user }: { user: ProfileUser }) {
     .slice(0, 2)
     .toUpperCase()
 
+  // the action redirects to /sign-in on success
   const onSignOut = async () => {
-    await signOut()
-    router.push("/sign-in")
-    router.refresh()
+    const result = await signOutAction("/sign-in")
+    if (!result.success) toast.error(result.message)
   }
   return (
     <>
@@ -45,7 +44,6 @@ export function NavUser({ user }: { user: ProfileUser }) {
             <Button
               variant="ghost"
               size="icon"
-              className="rounded-full"
               aria-label="Account menu"
             />
           }

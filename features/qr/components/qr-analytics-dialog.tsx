@@ -183,8 +183,8 @@ function Breakdown({
                 <span className="truncate">{row.label}</span>
                 <span className="font-mono tabular-nums text-muted-foreground">{row.percent}%</span>
               </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-                <div className="h-full rounded-full bg-primary" style={{ width: `${row.percent}%` }} />
+              <div className="h-1.5 overflow-hidden bg-foreground/10">
+                <div className="h-full bg-primary" style={{ width: `${row.percent}%` }} />
               </div>
             </li>
           ))}

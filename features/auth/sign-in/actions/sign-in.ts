@@ -4,7 +4,10 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { APIError } from "better-auth/api";
 
-import { signInSchema, type SignInValues } from "@/features/auth/sign-in/schemas/sign-in-schema";
+import {
+  signInSchema,
+  type SignInValues,
+} from "@/features/auth/sign-in/schemas/sign-in-schema";
 import { verifyEmailURL } from "@/features/auth/verify-email/utils/verify-email-url";
 import { auth } from "@/lib/auth/auth";
 import { apiResponse } from "@/utils/response";

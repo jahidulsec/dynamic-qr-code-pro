@@ -21,8 +21,8 @@ export function QrStats({ stats, organizationSlug }: QrStatsProps) {
           <span className="font-mono text-sm text-muted-foreground">{limit === null ? "Unlimited" : `/ ${limit} quota`}</span>
         </div>
         {limit !== null && (
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="presentation">
-            <div className="h-full rounded-full bg-primary" style={{ width: `${Math.max(used, stats.total ? 1 : 0)}%` }} />
+          <div className="h-1.5 overflow-hidden bg-foreground/10" role="presentation">
+            <div className="h-full bg-primary" style={{ width: `${Math.max(used, stats.total ? 1 : 0)}%` }} />
           </div>
         )}
         <p className="text-xs text-muted-foreground">
@@ -77,7 +77,7 @@ function StatCard({ label, icon, children }: { label: string; icon: React.ReactN
   return (
     <Card size="sm">
       <CardHeader className="flex items-center justify-between">
-        <CardTitle className="text-sm font-normal text-muted-foreground">{label}</CardTitle>
+        <CardTitle className="text-muted-foreground">{label}</CardTitle>
         <span className="text-muted-foreground [&_svg]:size-4">{icon}</span>
       </CardHeader>
       <CardContent className="gap-2">{children}</CardContent>

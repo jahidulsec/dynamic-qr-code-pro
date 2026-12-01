@@ -7,13 +7,26 @@ import { toast } from "sonner";
 
 import { PasswordInput } from "@/components/shared/input/password";
 import { FormButton } from "@/components/shared/button/button";
-import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { signInAction } from "@/features/auth/sign-in/actions/sign-in";
-import { signInSchema, type SignInValues } from "@/features/auth/sign-in/schemas/sign-in-schema";
+import {
+  signInSchema,
+  type SignInValues,
+} from "@/features/auth/sign-in/schemas/sign-in-schema";
+import { AuthHeading } from "@/features/auth/components/auth-heading";
 import { cn } from "@/lib/utils";
 
-export function SignInForm({ className, ...props }: React.ComponentProps<"form">) {
+export function SignInForm({
+  className,
+  ...props
+}: React.ComponentProps<"form">) {
   const {
     control,
     handleSubmit,
@@ -30,12 +43,18 @@ export function SignInForm({ className, ...props }: React.ComponentProps<"form">
   });
 
   return (
-    <form noValidate onSubmit={onSubmit} className={cn("flex flex-col gap-6", className)} {...props}>
+    <form
+      noValidate
+      onSubmit={onSubmit}
+      className={cn("flex flex-col gap-6", className)}
+      {...props}
+    >
       <FieldGroup>
-        <div className="flex flex-col items-center gap-1 text-center">
-          <h1 className="font-heading text-2xl font-semibold tracking-tight">Welcome back</h1>
-          <p className="text-sm text-balance text-muted-foreground">Sign in to manage your dynamic QR codes</p>
-        </div>
+        <AuthHeading
+          eyebrow="Sign in"
+          title="Welcome back"
+          description="Sign in to manage your dynamic QR codes."
+        />
 
         <Controller
           name="email"

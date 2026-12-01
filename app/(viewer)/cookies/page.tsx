@@ -36,21 +36,21 @@ export default function CookiesPage() {
 
       <PageSection title="Cookies we always use">
         <p>These are needed for the site to work and can&apos;t be turned off.</p>
-        <div className="overflow-x-auto rounded-xl border">
+        <div className="relative overflow-x-auto border border-foreground/10 bg-card/60">
           <table className="w-full text-left text-sm">
-            <thead className="bg-muted/50 text-foreground">
+            <thead className="border-b border-foreground/10 bg-foreground/[0.03] font-mono text-[11px] tracking-widest text-foreground uppercase">
               <tr>
-                <th className="px-4 py-2 font-medium">Cookie</th>
-                <th className="px-4 py-2 font-medium">Purpose</th>
-                <th className="px-4 py-2 font-medium">Duration</th>
+                <th className="px-4 py-3 font-bold">Cookie</th>
+                <th className="px-4 py-3 font-bold">Purpose</th>
+                <th className="px-4 py-3 font-bold">Duration</th>
               </tr>
             </thead>
-            <tbody className="divide-y">
+            <tbody className="divide-y divide-foreground/10">
               {essentialCookies.map((cookie) => (
-                <tr key={cookie.name}>
-                  <td className="px-4 py-2 font-mono text-xs text-foreground">{cookie.name}</td>
-                  <td className="px-4 py-2">{cookie.purpose}</td>
-                  <td className="px-4 py-2 whitespace-nowrap">{cookie.duration}</td>
+                <tr key={cookie.name} className="transition-colors hover:bg-foreground/[0.02]">
+                  <td className="px-4 py-3 font-mono text-xs whitespace-nowrap text-foreground">{cookie.name}</td>
+                  <td className="px-4 py-3">{cookie.purpose}</td>
+                  <td className="px-4 py-3 font-mono text-xs whitespace-nowrap">{cookie.duration}</td>
                 </tr>
               ))}
             </tbody>

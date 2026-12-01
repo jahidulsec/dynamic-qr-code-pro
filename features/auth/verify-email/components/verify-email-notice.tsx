@@ -16,17 +16,32 @@ const linkErrors: Record<string, string> = {
   INVALID_TOKEN: "This verification link is invalid.",
 };
 
-type VerifyEmailNoticeProps = React.ComponentProps<"div"> & { email: string; error?: string };
+type VerifyEmailNoticeProps = React.ComponentProps<"div"> & {
+  email: string;
+  error?: string;
+};
 
-export function VerifyEmailNotice({ email, error, className, ...props }: VerifyEmailNoticeProps) {
-  const [resendStatus, setResendStatus] = useState<"idle" | "sending" | "sent">("idle");
+export function VerifyEmailNotice({
+  email,
+  error,
+  className,
+  ...props
+}: VerifyEmailNoticeProps) {
+  const [resendStatus, setResendStatus] = useState<"idle" | "sending" | "sent">(
+    "idle",
+  );
 
   const onResend = async () => {
     setResendStatus("sending");
 
-    const { error } = await sendVerificationEmail({ email, callbackURL: verifyEmailURL(email) });
+    const { error } = await sendVerificationEmail({
+      email,
+      callbackURL: verifyEmailURL(email),
+    });
     if (error) {
-      toast.error(error.message ?? "Unable to resend the link. Please try again.");
+      toast.error(
+        error.message ?? "Unable to resend the link. Please try again.",
+      );
       setResendStatus("idle");
       return;
     }
@@ -45,8 +60,9 @@ export function VerifyEmailNotice({ email, error, className, ...props }: VerifyE
             `${linkErrors[error] ?? "We couldn't verify your email."} Request a new link below.`
           ) : (
             <>
-              We sent a verification link to <span className="font-medium text-foreground">{email}</span>. Open it to
-              activate your account.
+              We sent a verification link to{" "}
+              <span className="font-medium text-foreground">{email}</span>. Open
+              it to activate your account.
             </>
           )}
         </p>
@@ -54,7 +70,11 @@ export function VerifyEmailNotice({ email, error, className, ...props }: VerifyE
 
       <div className="flex flex-col gap-3">
         <Button onClick={onResend} disabled={resendStatus !== "idle"}>
-          {resendStatus === "sending" ? "Sending…" : resendStatus === "sent" ? "Link sent" : "Resend verification link"}
+          {resendStatus === "sending"
+            ? "Sending…"
+            : resendStatus === "sent"
+              ? "Link sent"
+              : "Resend verification link"}
         </Button>
         <FieldDescription className="text-center">
           {resendStatus === "sent" ? (

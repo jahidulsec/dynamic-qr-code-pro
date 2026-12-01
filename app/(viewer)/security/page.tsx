@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 
+import { IconClockHour4, IconMailForward, IconScale } from "@tabler/icons-react";
+
 import { siteConfig } from "@/config/site";
-import { LEGAL_LAST_UPDATED, PageSection, StaticPage } from "@/features/site-pages";
+import { InfoCard, InfoCardGrid, LEGAL_LAST_UPDATED, PageSection, StaticPage } from "@/features/site-pages";
 
 export const metadata: Metadata = {
   title: "Report Security Issues",
@@ -20,6 +22,26 @@ export default function SecurityPage() {
       description="We take the security of your QR codes and data seriously and appreciate responsible disclosure."
       lastUpdated={LEGAL_LAST_UPDATED}
     >
+      <InfoCardGrid>
+        <InfoCard
+          icon={IconMailForward}
+          title="Report privately"
+          description={
+            <>
+              Email <span className="font-mono text-foreground">{email}</span> with the subject &ldquo;Security
+              report&rdquo;.
+            </>
+          }
+          href={mailto}
+        />
+        <InfoCard icon={IconClockHour4} title="3-day response" description="We acknowledge every report within 3 business days." />
+        <InfoCard
+          icon={IconScale}
+          title="Safe harbor"
+          description="No legal action for good-faith research that follows the guidelines below."
+        />
+      </InfoCardGrid>
+
       <PageSection title="How to report">
         <p>
           Email <a href={mailto}>{email}</a> with the subject &ldquo;Security report&rdquo;. Please include:

@@ -23,7 +23,7 @@ const Chip = ({ className, ...props }: React.ComponentProps<"span">) => (
   <span
     {...props}
     className={cn(
-      "inline-flex items-center gap-1 rounded-full border bg-background px-2 py-0.5 text-xs font-medium text-muted-foreground [&_svg]:size-3.5",
+      "inline-flex items-center gap-1 border border-foreground/15 bg-background px-2 py-0.5 font-mono text-[10px] font-bold tracking-wider text-muted-foreground uppercase [&_svg]:size-3.5",
       className,
     )}
   />
