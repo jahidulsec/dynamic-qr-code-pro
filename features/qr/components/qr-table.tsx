@@ -10,6 +10,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { QrAnalyticsButton } from "@/features/qr/components/qr-analytics-button";
+import { QrCopyLinkButton } from "@/features/qr/components/qr-copy-link-button";
+import { QrIdPopover } from "@/features/qr/components/qr-id-popover";
 import { QrRowActions } from "@/features/qr/components/qr-row-actions";
 import { QrSortHead } from "@/features/qr/components/qr-sort-head";
 import {
@@ -83,8 +85,8 @@ export function QrTable({
                 <TableCell className="pl-4">
                   <QrRowCheckbox id={qr.id} name={qr.name} />
                 </TableCell>
-                <TableCell className="font-mono font-medium">
-                  #&nbsp;{qr.id}
+                <TableCell className="w-px">
+                  <QrIdPopover id={qr.id} />
                 </TableCell>
                 <TableCell className="max-w-64">
                   <div className="flex items-center gap-2">
@@ -96,9 +98,12 @@ export function QrTable({
                     )}
                     {expired && <Badge variant="destructive">Expired</Badge>}
                   </div>
-                  <div className="truncate font-mono text-xs text-muted-foreground">
-                    {shortLinkLabel(baseUrl, qr.id)}
-                  </div>
+                  <QrCopyLinkButton
+                    url={shortLink(baseUrl, qr.id)}
+                    text={shortLinkLabel(baseUrl, qr.id)}
+                    label="Copy short link"
+                    className="text-muted-foreground"
+                  />
                   {qr.expiresAt && !expired && (
                     <div className="text-xs text-muted-foreground">
                       Expires {formatDate(qr.expiresAt)}
@@ -106,24 +111,15 @@ export function QrTable({
                   )}
                 </TableCell>
                 <TableCell className="max-w-64">
-                  {qr.type === "WEBSITE" ? (
-                    <a
-                      href={qr.destination}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="block truncate font-mono text-xs hover:underline"
-                      title={qr.destination}
-                    >
-                      {qr.destination}
-                    </a>
-                  ) : (
-                    <span
-                      className="block truncate font-mono text-xs"
-                      title={qr.destination}
-                    >
-                      {qr.destination}
-                    </span>
-                  )}
+                  <QrCopyLinkButton
+                    url={qr.destination}
+                    label={
+                      qr.type === "WEBSITE"
+                        ? "Copy and open destination"
+                        : "Copy destination"
+                    }
+                    open={qr.type === "WEBSITE"}
+                  />
                 </TableCell>
                 <TableCell className="text-right">
                   <QrAnalyticsButton
