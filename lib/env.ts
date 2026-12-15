@@ -39,7 +39,7 @@ export const env = createEnv({
   },
   client: {
     NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
-    // base of the short links printed into QR codes; unset means "{NEXT_PUBLIC_SITE_URL}/q"
+    // base of the short links printed into QR codes; unset means "{NEXT_PUBLIC_SITE_URL}/qr"
     NEXT_PUBLIC_QR_BASE_URL: z.url().optional(),
   },
   runtimeEnv: {

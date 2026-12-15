@@ -7,7 +7,7 @@
 -- exists it is set to the id.
 --
 -- Mapping:
---   qr_links.id            -> qr_code.id (kept, so printed codes resolve at /q/<id>)
+--   qr_links.id            -> qr_code.id (kept, so printed codes resolve at /qr/<id>)
 --   qr_links.name / link   -> name / destination (trimmed; some links had a leading space)
 --   qr_links.visited_count -> scanCount (no per-scan history exists, so charts start empty)
 --   qr_links.is_trashed    -> deletedAt = updated_at (lands in the trash bin)

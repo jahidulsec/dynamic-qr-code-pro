@@ -295,7 +295,7 @@ enum QrStatus {
 }
 
 model QrCode {
-  // nanoid, printed into the code as <base>/q/<id>; rows from before the string-id change keep
+  // nanoid, printed into the code as <base>/qr/<id>; rows from before the string-id change keep
   // their old integer as a string
   id             String       @id @default(nanoid(10))
   organizationId String

@@ -30,7 +30,7 @@ export const parseQrStyle = (value: unknown): QrStyle => {
   return { ...DEFAULT_QR_STYLE, ...(result.success ? result.data : {}) };
 };
 
-// the code's id is its short link (<base>/q/<id>): nanoid(10) for new codes, a numeric string for
+// the code's id is its short link (<base>/qr/<id>): nanoid(10) for new codes, a numeric string for
 // codes from before the string-id change
 export const qrIdSchema = z.string().trim().regex(/^[A-Za-z0-9_-]{1,64}$/, "Invalid QR code id");
 

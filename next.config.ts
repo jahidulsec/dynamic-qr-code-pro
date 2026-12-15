@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // short links used to live at /q; codes printed back then must keep resolving
+  redirects: async () => [{ source: "/q/:id", destination: "/qr/:id", permanent: true }],
   turbopack: {
     rules: {
       "*.css": {
