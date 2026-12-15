@@ -48,3 +48,7 @@ export const toArray = <V>(value: V | V[] | undefined): V[] =>
 
 /** a code's tags for display, or a dash when it has none */
 export const formatTags = (tags: string[]) => (tags.length ? tags.join(", ") : "—");
+
+// a QR code's name as a download file name (no extension), minus the characters file systems reject
+export const qrFileName = (name: string, qrId: string) =>
+  name.replace(/[\\/:*?"<>|\p{Cc}]+/gu, "-").replace(/^[\s.-]+|[\s.-]+$/g, "") || `qr-${qrId}`;

@@ -11,7 +11,7 @@ import { getEntitlements, requireEntitlement } from "@/features/billing/server";
 import { requireMembership, requirePermission } from "@/features/organizations/server";
 import { cacheTags } from "@/lib/cache/cache-tags";
 import { toCsv } from "@/utils/csv";
-import { shortLink } from "@/utils/format";
+import { qrFileName, shortLink } from "@/utils/format";
 import { apiResponse } from "@/utils/response";
 import { getQrBaseUrl } from "@/utils/short-link";
 
@@ -209,7 +209,7 @@ export const exportQrScans = async (organizationSlug: string, id: string) => {
       scans.map((scan) => [scan.scannedAt, scan.visitorHash.slice(0, 12), scan.device, scan.country, scan.region]),
     );
 
-    return apiResponse.single({ data: { fileName: `qr-${qr.id}-scans.csv`, csv } });
+    return apiResponse.single({ data: { fileName: `${qrFileName(qr.name, qr.id)}-scans.csv`, csv } });
   } catch (error) {
     return apiResponse.error({ error });
   }

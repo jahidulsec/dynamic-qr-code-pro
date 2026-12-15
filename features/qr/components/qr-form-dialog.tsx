@@ -37,7 +37,7 @@ import {
   type QrFormInput,
   type QrFormValues,
 } from "@/features/qr/schemas/qr-schema";
-import { shortLink, shortLinkLabel } from "@/utils/format";
+import { qrFileName, shortLink, shortLinkLabel } from "@/utils/format";
 import { useAccess } from "@/features/organizations";
 import { cn } from "@/lib/utils";
 
@@ -401,7 +401,7 @@ export function QrFormDialog({
               style={style}
               frame={deferredFrame}
               label={shortLinkLabel(baseUrl, qrId)}
-              fileName={name || `qr-${qrId}`}
+              fileName={qrFileName(name, qrId)}
             />
             <div className="mt-auto flex flex-col gap-2 pt-4">
               <FormButton type="submit" isPending={isSubmitting}>

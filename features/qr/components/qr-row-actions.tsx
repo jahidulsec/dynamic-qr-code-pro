@@ -28,6 +28,7 @@ import { QrExportButton } from "@/features/qr/components/qr-export-button";
 import { QrFormDialog } from "@/features/qr/components/qr-form-dialog";
 import type { QrCheckState } from "@/features/qr/components/qr-test-scan-button";
 import type { QrFormInput, QrStyle } from "@/features/qr/schemas/qr-schema";
+import { qrFileName } from "@/utils/format";
 
 type QrRowActionsProps = {
   organizationSlug: string;
@@ -113,7 +114,7 @@ export function QrRowActions({
         </QrAnalyticsButton>
       )}
       {can({ qr: ["export"] }) && (
-        <QrExportButton value={qrValue} style={qrStyle} fileName={`qr-${qr.id}`} label={qr.name} />
+        <QrExportButton value={qrValue} style={qrStyle} fileName={qrFileName(qr.name, qr.id)} label={qr.name} />
       )}
       {(canToggle || canTrash) && (
         <DropdownMenu>
