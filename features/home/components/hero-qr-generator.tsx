@@ -56,10 +56,14 @@ export function HeroQrGenerator() {
         />
       </div>
 
-      <div className="mt-4 grid grid-cols-2 gap-2">
+      <div className="mt-4 grid grid-cols-3 gap-2">
         <Button onClick={() => download("png")}>
           <IconDownload data-icon="inline-start" />
           PNG
+        </Button>
+        <Button variant="outline" onClick={() => download("jpeg")}>
+          <IconDownload data-icon="inline-start" />
+          JPG
         </Button>
         <Button variant="outline" onClick={() => download("svg")}>
           <IconDownload data-icon="inline-start" />

@@ -8,6 +8,7 @@ import type { QrStyle } from "@/features/qr/schemas/qr-schema";
 export const QR_DOWNLOADS: { label: string; format: DownloadFileFormat; size: number }[] = [
   { label: "PNG (1K)", format: "png", size: 1024 },
   { label: "PNG (4K)", format: "png", size: 4096 },
+  { label: "JPG", format: "jpeg", size: 2048 },
   { label: "SVG", format: "svg", size: 1024 },
 ];
 

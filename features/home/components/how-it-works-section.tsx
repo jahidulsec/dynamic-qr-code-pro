@@ -8,7 +8,7 @@ const steps = [
   },
   {
     title: "Share",
-    description: "Download as PNG or SVG and put it anywhere — menus, packaging, posters, business cards.",
+    description: "Download as PNG, JPG or SVG and put it anywhere — menus, packaging, posters, business cards.",
   },
   {
     title: "Update & measure",
