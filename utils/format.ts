@@ -1,8 +1,8 @@
-// a code's short link: <base>/<qrId>, where the base already ends in /q
+// a code's short link: <base>/<qrId>, where the base already ends in /qr
 export const shortLink = (baseUrl: string, qrId: string) =>
   `${baseUrl}/${qrId}`;
 
-// "qr.radiant.io/q/V1StGXR8_Z": what people see printed under a code
+// "qr.radiant.io/qr/V1StGXR8_Z": what people see printed under a code
 export const shortLinkLabel = (baseUrl: string, qrId: string) =>
   shortLink(baseUrl, qrId).replace(/^https?:\/\//, "");
 

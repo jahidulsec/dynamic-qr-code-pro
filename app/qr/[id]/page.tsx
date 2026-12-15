@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default function QrRedirectPage({ params }: PageProps<"/q/[id]">) {
+export default function QrRedirectPage({ params }: PageProps<"/qr/[id]">) {
   return (
     <Suspense>
       <QrRedirect params={params} />
@@ -21,7 +21,7 @@ export default function QrRedirectPage({ params }: PageProps<"/q/[id]">) {
   );
 }
 
-async function QrRedirect({ params }: Pick<PageProps<"/q/[id]">, "params">) {
+async function QrRedirect({ params }: Pick<PageProps<"/qr/[id]">, "params">) {
   const { id } = await params;
 
   const parsed = qrIdSchema.safeParse(id);

@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 // slugs live at the URL root, so they can't shadow a top-level route — current or future.
-// Add every new top-level route here. Slugs under 3 characters (e.g. "q") are already rejected by length.
+// Add every new top-level route here. Slugs under 3 characters (e.g. "qr") are already rejected by length.
 const reservedSlugs = new Set([
   // current app routes
   "api",

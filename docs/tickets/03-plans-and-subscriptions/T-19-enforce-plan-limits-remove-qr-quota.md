@@ -35,5 +35,5 @@
   - An invite is refused at 1 member + 1 pending.
   - Accepting is refused at 2 members.
   - Active Pro still allows the 26th code.
-  - The redirect path (`app/q`, `recordScan`) doesn't read entitlements, so existing codes keep redirecting.
+  - The redirect path (`app/qr`, `recordScan`) doesn't read entitlements, so existing codes keep redirecting.
 - **Not exercised end to end against a database.**
